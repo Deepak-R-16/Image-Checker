@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Detector Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="blob" style="top: 10%; right: -5%;"></div>
+    <div class="blob" style="bottom: 10%; left: -5%; background: var(--secondary);"></div>
+
+    <div class="container">
+        <h1>AI vs Real</h1>
+        <p class="tagline">Advanced Neural & Forensic Image Analysis</p>
+
+        <div class="upload-section">
+            <label for="imageInput" class="file-label" id="fileLabel">
+                <span id="labelText">Choose Image to Scan</span>
+            </label>
+            <input type="file" id="imageInput" accept="image/*" onchange="updateFileName()">
+            <button onclick="uploadImage()">Run Hybrid Scan</button>
+        </div>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="result" class="result-section">
+            <p class="placeholder-text">Upload an image to reveal digital authenticity insights.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function updateFileName() {
+            const input = document.getElementById('imageInput');
+            const labelText = document.getElementById('labelText');
+            if (input.files && input.files[0]) {
+                labelText.textContent = input.files[0].name;
+            }
+        }
+    </script>
+
+</body>
+</html>
